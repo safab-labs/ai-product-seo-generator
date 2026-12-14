@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Product Description &amp; SEO Generator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .badge {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      margin-top: 0.85rem;
+    }
+    label:first-child { margin-top: 0; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 70px; }
+    button {
+      margin-top: 1.1rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .output-block { margin-bottom: 1rem; }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+    }
+    .output-title { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .copy-btn {
+      width: auto;
+      margin: 0;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.12); }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .error { color: #f87171; font-size: 0.9rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AI Product Description &amp; SEO Generator</h1>
+        <small style="color: var(--muted);">Generate Shopify / WooCommerce copy, meta tags &amp; social captions</small>
+      </div>
+      <span id="providerBadge" class="badge">Checking provider...</span>
+    </header>
+
+    <div class="grid">
+      <form id="productForm" class="card">
+        <label for="name">Product Name *</label>
+        <input id="name" required placeholder="e.g. Bagru Handblock Indigo Cotton Kurta" />
+
+        <label for="brand">Brand Name</label>
+        <input id="brand" placeholder="e.g. SA Fab" />
+
+        <label for="category">Category</label>
+        <input id="category" placeholder="e.g. Ethnic Wear / Sustainable Fashion" />
+
+        <label for="material">Material / Specs</label>
+        <input id="material" placeholder="e.g. 100% handspun cotton, natural indigo dye" />
+
+        <label for="features">Key Features</label>
+        <textarea id="features" placeholder="e.g. breathable weave, artisan block print, relaxed fit"></textarea>
+
+        <label for="audience">Target Audience</label>
+        <input id="audience" placeholder="e.g. eco-conscious shoppers, summer office wear" />
+
+        <label for="tone">Tone</label>
+        <select id="tone">
+          <option value="Warm, authentic, and conversion-focused">Warm &amp; Authentic</option>
+          <option value="Luxury, minimal, and editorial">Luxury &amp; Editorial</option>
+          <option value="Punchy, energetic, and direct">Punchy &amp; Direct</option>
+        </select>
+
+        <button type="submit" id="submitBtn">Generate SEO Copy</button>
+        <div id="errorMsg" class="error"></div>
+      </form>
+
+      <div class="card">
+        <div class="output-block">
+          <div class="output-header">
+            <span class="output-title">SEO Title</span>
+            <button type="button" class="copy-btn" data-copy="seoTitle">Copy</button>
+          </div>
+          <pre id="seoTitle">Fill in the form and click Generate.</pre>
+        </div>
+
+        <div class="output-block">
+          <div class="output-header">
+            <span class="output-title">Meta Description</span>
+            <button type="button" class="copy-btn" data-copy="metaDesc">Copy</button>
+          </div>
+          <pre id="metaDesc">—</pre>
+        </div>
+
+        <div class="output-block">
+          <div class="output-header">
+            <span class="output-title">Product Description</span>
+            <button type="button" class="copy-btn" data-copy="fullDesc">Copy</button>
+          </div>
+          <pre id="fullDesc">—</pre>
+        </div>
+
+        <div class="output-block">
+          <div class="output-header">
+            <span class="output-title">SEO Tags</span>
+            <button type="button" class="copy-btn" data-copy="seoTagsText">Copy</button>
+          </div>
+          <div id="seoTags" class="tags">—</div>
+          <span id="seoTagsText" style="display:none;"></span>
+        </div>
+
+        <div class="output-block" style="margin-bottom:0;">
+          <div class="output-header">
+            <span class="output-title">Instagram Caption</span>
+            <button type="button" class="copy-btn" data-copy="igCaption">Copy</button>
+          </div>
+          <pre id="igCaption">—</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const providerBadge = document.getElementById("providerBadge");
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((d) => {
+        providerBadge.textContent = d.provider === "demo"
+          ? "Mode: Offline Demo (set API key for AI)"
+          : `Mode: ${d.provider.toUpperCase()} AI`;
+      })
+      .catch(() => { providerBadge.textContent = "Server offline"; });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const err = document.getElementById("errorMsg");
+      err.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+
+      const payload = {
+        name: document.getElementById("name").value,
+        brand: document.getElementById("brand").value,
+        category: document.getElementById("category").value,
+        material: document.getElementById("material").value,
+        features: document.getElementById("features").value,
+        audience: document.getElementById("audience").value,
+        tone: document.getElementById("tone").value,
+      };
+
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Request failed");
+
+        document.getElementById("seoTitle").textContent = data.seo_title || "";
+        document.getElementById("metaDesc").textContent = data.meta_description || "";
+        document.getElementById("fullDesc").textContent = data.description || "";
+        document.getElementById("igCaption").textContent = data.instagram_caption || "";
+
+        const tags = Array.isArray(data.seo_tags) ? data.seo_tags : [];
+        document.getElementById("seoTagsText").textContent = tags.join(", ");
+        const tagsEl = document.getElementById("seoTags");
+        tagsEl.innerHTML = "";
+        tags.forEach((t) => {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = t;
+          tagsEl.appendChild(span);
+        });
+      } catch (ex) {
+        err.textContent = ex.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate SEO Copy";
+      }
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (!target) return;
+        navigator.clipboard.writeText(target.textContent);
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>

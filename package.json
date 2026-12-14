@@ -1,0 +1,23 @@
+{
+  "name": "ai-product-seo-generator",
+  "version": "1.0.0",
+  "description": "Lightweight AI Product Description & SEO Generator with Web UI and Bulk CSV CLI (OpenAI, Gemini, Groq, or Demo Mode).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node cli.js sample-products.csv output-seo.csv"
+  },
+  "keywords": [
+    "ai",
+    "ecommerce",
+    "seo",
+    "product-descriptions",
+    "shopify",
+    "woocommerce"
+  ],
+  "author": "Ankur | Safab Labs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
